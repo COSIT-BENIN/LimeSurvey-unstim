@@ -7,10 +7,10 @@
 // DO NOT REMOVE This is for automated testing to validate we see that page
 echo viewHelper::getViewTestTag('login');
 
-?>
+?>  
 <noscript>If you see this you have probably JavaScript deactivated. LimeSurvey does not work without Javascript being activated in the browser!
 </noscript>
-<div class="login">
+<div class="login ">
     <div class="row main-body">
         <div class="col-12 col-xl col-right">
             <div class="login-panel">

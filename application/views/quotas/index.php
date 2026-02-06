@@ -10,9 +10,9 @@ echo viewHelper::getViewTestTag('surveyQuotas');
 <div class='side-body'>
     <div class="row">
         <div class="col-12 content-right">
-            <h1 class="h3">
+            <h3>
                 <?php eT("Survey quotas");?>
-            </h1>
+            </h3>
             <?php
             $massiveAction = '';
             if ($oDataProvider->itemCount > 0) {

@@ -9,9 +9,9 @@ echo viewHelper::getViewTestTag('addQuota');
 <div class='side-body'>
     <div class="row">
         <div class="col-12 content-right">
-            <h1 class="h3">
+            <h3>
                 <?php eT("New quota");?>
-            </h1>
+            </h3>
             <?php $this->renderPartial('/quotas/_form',
                 array(
                     'oQuota'=>$oQuota,

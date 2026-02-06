@@ -17,11 +17,10 @@
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#small-screens-menus" aria-controls="small-screens-menus" aria-expanded="false">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand" href="<?php echo $this->createUrl("/admin/"); ?>">
-            <img src="<?= Yii::app()->baseUrl ?>/assets/images/logo-icon-white.png" height="34" class="d-inline-block align-bottom" alt="">
-            <?= $sitename ?>
+        <a class="navbar-brand d-flex align-items-center" href="<?php echo $this->createUrl("/admin/"); ?>">
+            <img src="<?php echo Yii::app()->baseUrl; ?>/upload/admintheme/jerry/images/logo_icon.png" height="40" class="me-2" alt="UNSTIM Logo">
+            <span>UNSTIM</span>
         </a>
-        <!-- Only on xs screens -->
         <div class="collapse navbar-collapse " id="small-screens-menus">
             <ul class="nav navbar-nav">
                 <!-- active surveys -->
