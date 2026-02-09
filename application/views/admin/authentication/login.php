@@ -9,7 +9,7 @@ echo viewHelper::getViewTestTag('login');
 
 
 ?>
-<link rel="stylesheet" href="<?php echo Yii::app()->baseUrl; ?>/upload/admintheme/jerry/css/login.css">
+<link rel="stylesheet" href="<?php echo Yii::app()->baseUrl; ?>/upload/admintheme/test/css/login.css">
 <noscript>If you see this you have probably JavaScript deactivated. LimeSurvey does not work without Javascript being activated in the browser!
 </noscript>
 <div class="login">
