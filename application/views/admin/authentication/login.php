@@ -7,17 +7,21 @@
 // DO NOT REMOVE This is for automated testing to validate we see that page
 echo viewHelper::getViewTestTag('login');
 
+
 ?>
+<link rel="stylesheet" href="<?php echo Yii::app()->baseUrl; ?>/upload/admintheme/unstim/css/login.css">
 <noscript>If you see this you have probably JavaScript deactivated. LimeSurvey does not work without Javascript being activated in the browser!
 </noscript>
 <div class="login">
     <div class="row main-body">
         <div class="col-12 col-xl col-right">
             <div class="login-panel">
-                <h1><?php eT("Administration"); ?></h1>
-                <p><?php eT("Log in"); ?></p>
-
-                <!-- Form -->
+                <!-- Logo -->
+                <div class="logo-container">
+                    <div class="logo-alt-1"></div>
+                </div>
+                
+               
                 <?php
                 echo CHtml::form(['admin/authentication/sa/login'], 'post', ['id' => 'loginform', 'name' => 'loginform']); ?>
                 <div class="row login-content login-content-form">
@@ -106,35 +110,42 @@ echo viewHelper::getViewTestTag('login');
                         ]);
                         ?>
                         </div>
-                        <?php
-                        if (Yii::app()->getConfig("demoMode") === true && Yii::app()->getConfig("demoModePrefill") === true) { ?>
-                            <p><?php
-                                eT("Demo mode: Login credentials are prefilled - just click the Login button."); ?></p>
-                        <?php
-                        } ?>
                     </div>
                 </div>
+                
+                <?php
+                if (Yii::app()->getConfig("demoMode") === true && Yii::app()->getConfig("demoModePrefill") === true) { ?>
+                    <p><?php
+                        eT("Demo mode: Login credentials are prefilled - just click the Login button."); ?></p>
+                <?php
+                } ?>
+                
+                <!-- Lien mot de passe oublié -->
+                <?php if (Yii::app()->getConfig("display_user_password_in_email") === true) { ?>
+                    <div class="forgot-password">
+                        <a href='<?php echo $this->createUrl("admin/authentication/sa/forgotpassword"); ?>'><?php eT("Mot de passe oublié?"); ?></a>
+                    </div>
+                <?php } ?>
 
-                <!-- Buttons -->
+                <!-- Bouton de connexion -->
                 <div class="row login-submit login-content">
                     <div class="col-12">
-                        <p><input type='hidden' name='action' value='login' />
-                            <input type='hidden' id='width' name='width' value='' />
-                            <button type="submit" class="btn btn-primary" name='login_submit' value='login'><?php
-                                                                                                            eT('Log in'); ?></button>
-                        </p>
-                        <?php
-                        if (Yii::app()->getConfig("display_user_password_in_email") === true) {
-                        ?>
-                            <a href='<?php
-                                        echo $this->createUrl("admin/authentication/sa/forgotpassword"); ?>'><?php
-                                                                                                                eT("Forgot your password?"); ?></a><br />
-                        <?php
-                        }
-                        ?>
+                        <input type='hidden' name='action' value='login' />
+                        <input type='hidden' id='width' name='width' value='' />
+                        <button type="submit" class="btn btn-primary" name='login_submit' value='login'><?php eT('Me connecter'); ?></button>
                     </div>
-
                 </div>
+                
+                <!-- Lien retour page d'accueil -->
+                <div class="back-home">
+                    <a href='<?php echo Yii::app()->getBaseUrl(true); ?>'><?php eT("Retourner à la page d'accueil"); ?></a>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="copyright">
+                    Copyright © <?php echo date('Y'); ?> Tous droits réservés.
+                </div>
+                
                 <?php
                 echo CHtml::endForm(); ?>
             </div>
