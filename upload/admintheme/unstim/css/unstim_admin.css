@@ -1,0 +1,112 @@
+/* ==========================================================================
+   UNSTIM-SURVEY – finitions de l'interface d'administration
+   Chargé après sea_green.css (recoloré). Style doux et épuré.
+   ========================================================================== */
+:root {
+  --u-blue: #0B4F8A;
+  --u-blue-700: #083B68;
+  --u-sky: #1F78C8;
+  --u-blue-50: #EEF5FC;
+  --u-blue-100: #DCEAF8;
+  --u-yellow: #F5C518;
+  --u-green: #2E9B3E;
+  --u-line: #E3EAF2;
+  --u-bg: #F4F7FB;
+  --u-ink: #1F2A37;
+  --u-muted: #5F6B7A;
+  --u-shadow: 0 1px 2px rgba(16, 40, 70, .04), 0 6px 18px rgba(16, 40, 70, .05);
+  --bs-primary: #0B4F8A;
+  --bs-primary-rgb: 11, 79, 138;
+  --bs-link-color: #0B4F8A;
+  --bs-link-hover-color: #083B68;
+}
+
+/* ---------- Fond général ---------- */
+body { background: var(--u-bg) !important; color: var(--u-ink); }
+
+/* ---------- Bandeau supérieur ---------- */
+nav.navbar {
+  background: linear-gradient(90deg, var(--u-blue-700) 0%, var(--u-blue) 55%, #0E5C9E 100%) !important;
+  box-shadow: 0 2px 10px rgba(8, 59, 104, .18);
+  position: relative;
+}
+nav.navbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--u-sky) 0%, var(--u-green) 60%, var(--u-yellow) 100%);
+}
+nav.navbar .navbar-brand, nav.navbar > .container-fluid > * > .nav-link,
+nav.navbar .navbar-nav > li > a, nav.navbar .navbar-nav > .nav-item > .nav-link,
+nav.navbar > .container-fluid > a { color: #fff !important; }
+/* Menus déroulants du bandeau (Configuration, Aide, profil…) : fond blanc, texte foncé */
+nav.navbar .dropdown-menu { background: #fff !important; border: 1px solid var(--u-line) !important; border-radius: 12px !important; box-shadow: 0 12px 30px rgba(16, 40, 70, .12) !important; }
+nav.navbar .dropdown-menu, nav.navbar .dropdown-menu a, nav.navbar .dropdown-menu .dropdown-item,
+nav.navbar .dropdown-menu li, nav.navbar .dropdown-menu span, nav.navbar .dropdown-menu p,
+nav.navbar .dropdown-menu .nav-link, nav.navbar .dropdown-menu i { color: var(--u-ink) !important; }
+nav.navbar .dropdown-menu .dropdown-header, nav.navbar .dropdown-menu h5, nav.navbar .dropdown-menu h6,
+nav.navbar .dropdown-menu .menu-title { color: var(--u-blue) !important; font-weight: 600 !important; }
+nav.navbar .dropdown-menu a:hover, nav.navbar .dropdown-menu .dropdown-item:hover,
+nav.navbar .dropdown-menu .dropdown-item:focus { background: var(--u-blue-50) !important; color: var(--u-blue) !important; }
+nav.navbar .dropdown-menu .text-muted, nav.navbar .dropdown-menu small { color: var(--u-muted) !important; }
+nav.navbar .navbar-nav > .nav-item > .nav-link:hover { color: #DCEAF8 !important; }
+nav.navbar .btn-create, nav.navbar .btn-info {
+  background: rgba(255, 255, 255, .14) !important; border: 1px solid rgba(255, 255, 255, .35) !important;
+  color: #fff !important; border-radius: 10px !important;
+}
+nav.navbar .btn-create:hover { background: rgba(255, 255, 255, .24) !important; }
+nav.navbar .badge { background: var(--u-yellow) !important; color: var(--u-blue-700) !important; }
+
+/* ---------- Barre latérale d'icônes ---------- */
+.sidebar .btn, #layout_sidebar .btn, .sidebar a.btn {
+  border-radius: 10px !important;
+}
+.sidebar .btn-dark, .sidebar .btn-secondary, #layout_sidebar .btn-dark {
+  background: var(--u-blue) !important; border-color: var(--u-blue) !important;
+}
+
+/* ---------- Boutons ---------- */
+.btn { border-radius: 10px !important; font-weight: 500; }
+.btn-primary, .btn-success {
+  background: var(--u-blue) !important; border-color: var(--u-blue) !important; color: #fff !important;
+  box-shadow: 0 3px 10px rgba(11, 79, 138, .15);
+}
+.btn-primary:hover, .btn-success:hover { background: var(--u-blue-700) !important; border-color: var(--u-blue-700) !important; }
+.btn-outline-primary, .btn-outline-secondary { border-radius: 10px !important; }
+.btn-outline-primary { color: var(--u-blue) !important; border-color: var(--u-blue) !important; }
+.btn-outline-primary:hover { background: var(--u-blue-50) !important; }
+.btn-info { background: var(--u-sky) !important; border-color: var(--u-sky) !important; color: #fff !important; }
+
+/* ---------- Tableaux et cartes ---------- */
+.table, table.items {
+  background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: var(--u-shadow); border: 1px solid var(--u-line) !important;
+}
+.table > thead th, table.items thead th {
+  background: #F8FAFD !important; color: var(--u-ink) !important; font-weight: 600 !important;
+  border-bottom: 1px solid var(--u-line) !important;
+}
+.table-hover > tbody > tr:hover > * { background: var(--u-blue-50) !important; --bs-table-accent-bg: var(--u-blue-50); }
+.card, .panel, .box, .ls-card, .modal-content {
+  border-radius: 14px !important; border: 1px solid var(--u-line) !important; box-shadow: var(--u-shadow);
+}
+.modal-header { border-bottom: 1px solid var(--u-line); }
+
+/* ---------- Champs de formulaire ---------- */
+.form-control, .form-select, .select2-container--bootstrap-5 .select2-selection {
+  border-radius: 10px !important; border-color: #D3DCE7 !important;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--u-blue) !important; box-shadow: 0 0 0 3px rgba(11, 79, 138, .12) !important;
+}
+.btn-group .btn-check:checked + .btn, .btn-group .btn.active {
+  background: var(--u-blue) !important; border-color: var(--u-blue) !important; color: #fff !important;
+}
+
+/* ---------- Onglets et liens ---------- */
+a { color: var(--u-blue); }
+a:hover { color: var(--u-blue-700); }
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+  color: var(--u-blue) !important; border-bottom: 3px solid var(--u-blue) !important;
+}
+
+/* ---------- Pied de page ---------- */
+footer.footer { color: var(--u-muted); }

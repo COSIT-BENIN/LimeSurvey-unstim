@@ -40,6 +40,8 @@
 !/upload/templates/readme.txt
 !/upload/themes/index.html
 /upload/themes/survey/*
+# Thème de questionnaire institutionnel UNSTIM (versionné)
+!/upload/themes/survey/unstim/
 !/upload/themes/survey/generalfiles
 /upload/themes/survey/generalfiles/*.*
 !/upload/themes/survey/generalfiles/index.html

@@ -1,0 +1,94 @@
+THÈMES UNSTIM-SURVEY – ARCHIVE COMPLÈTE
+=======================================
+Plateforme : LimeSurvey Community Edition 6.16.5 – https://limesurvey.unstim.bj
+Version des thèmes : novembre 2026
+Auteur : CSI – UNSTIM (mission d'évaluation des enseignements, activité II.1.37)
+
+Cette archive contient TOUT ce qu'il faut pour réinstaller l'identité visuelle UNSTIM
+sur la plateforme actuelle ou sur une nouvelle instance LimeSurvey 6.x.
+
+
+CONTENU
+-------
+1_theme_questionnaires/
+   unstim_theme_questionnaires.zip  -> à installer tel quel dans LimeSurvey
+   unstim/                          -> le même thème, décompressé (pour consultation)
+      config.xml                     (prolonge « fruity_twentythree » ; options par défaut :
+                                      logo UNSTIM activé, variation Blueberry)
+      css/custom.css                 (mise en page douce : cartes, réponses cliquables…)
+      css/variations/theme_blueberry.css (bleu LimeSurvey remplacé par le bleu UNSTIM)
+      views/subviews/header/nav_bar.twig (bandeau : logo + titre)
+      views/subviews/footer/footer.twig  (pied de page institutionnel)
+      files/logo_unstim_hd.png       (logo UNSTIM haute définition)
+
+2_theme_administration/
+   unstim_theme_administration.zip  -> dossier « unstim » complet de upload/admintheme/
+   unstim/
+      config.xml                     (charge sea_green.css + unstim_admin.css)
+      css/sea_green*.css             (Sea Green recoloré : vert -> bleus UNSTIM)
+      css/unstim_admin.css           (bandeau bleu, menus, cartes, boutons arrondis)
+      css/login.css                  (page de connexion : carte deux volets, CAS en premier)
+      images/login_brand.jpg         (visuel UNSTIM : dégradé bleu, blason en filigrane)
+      images/UNESTIM.webp            (blason UNSTIM)
+
+3_captures/      -> aperçus avant/après, ordinateur et mobile
+4_sources/       -> fichiers modifiés seuls + logo et visuel (pour retouches futures)
+
+
+PALETTE UNSTIM (issue du logo)
+------------------------------
+  Bleu UNSTIM        #0B4F8A   (titres, boutons, liens)
+  Bleu foncé         #083B68   (survol)
+  Bleu ciel          #1F78C8
+  Vert UNSTIM        #2E9B3E   (succès, anonymat, progression)
+  Jaune UNSTIM       #F5C518   (liserés, accents)
+  Fond doux          #F4F7FB
+  Police             Segoe UI / Roboto / Arial (polices système, aucun téléchargement)
+
+
+A. INSTALLER LE THÈME DES QUESTIONNAIRES (depuis l'interface web)
+-----------------------------------------------------------------
+1. Configuration -> Thèmes -> onglet « Thèmes de questionnaire » -> « Envoyer et installer ».
+2. Choisir 1_theme_questionnaires/unstim_theme_questionnaires.zip puis Installer.
+   (Si un thème « unstim » existe déjà, le désinstaller d'abord ou renommer l'ancien.)
+3. Configuration -> Paramètres généraux -> Général -> « Thème par défaut » = unstim -> Sauvegarder.
+4. Si des groupes de questionnaires imposent un autre thème : Questionnaires -> Groupes de
+   questionnaires -> « … » -> Paramètres du questionnaire -> Thème = unstim (ou Hériter).
+5. Vérifier dans Configuration -> Thèmes -> unstim -> Options de thème : Images -> Logo = Oui,
+   fichier logo_unstim_hd.png ; Variation = Blueberry. Sauvegarder.
+Prérequis : le thème de base « fruity_twentythree » (fourni avec LimeSurvey 6).
+
+
+B. INSTALLER LE THÈME D'ADMINISTRATION (fichiers, via cPanel / FTP)
+--------------------------------------------------------------------
+LimeSurvey ne permet pas d'envoyer un thème d'administration par le web.
+1. Gestionnaire de fichiers -> dossier LimeSurvey -> upload/admintheme/
+2. S'il existe un dossier « unstim » : le renommer en « unstim_ancien » (sauvegarde).
+3. Envoyer 2_theme_administration/unstim_theme_administration.zip puis « Extraire ».
+4. Configuration -> Paramètres généraux -> Général -> « Thème de l'administration » = unstim.
+5. Vider le CONTENU de tmp/assets/ puis recharger avec Ctrl + F5.
+
+⚠ PAGE DE CONNEXION : sur la plateforme actuelle, la vue de connexion a été personnalisée
+sur le serveur pour charger /upload/admintheme/unstim/css/login.css (ligne <link> dans la
+vue d'authentification). Sur une installation LimeSurvey NEUVE, ce lien n'existe pas :
+il faut ajouter dans la vue de connexion (application/views/admin/authentication/login.php)
+la ligne suivante, juste après l'ouverture du contenu :
+    <link rel="stylesheet" href="/upload/admintheme/unstim/css/login.css">
+Ne PAS ajouter login.css dans config.xml : il masquerait la barre de menu sur toutes les pages.
+
+
+C. MODIFIER LE DESIGN PLUS TARD
+-------------------------------
+• Questionnaires : Configuration -> Thèmes -> unstim -> Éditeur de thème -> choisir le fichier
+  (css/custom.css, nav_bar.twig, footer.twig) -> modifier -> « Copier vers le modèle en cours
+  et sauvegarder les changements ». Ne jamais modifier fruity_twentythree lui-même.
+• Administration / connexion : modifier css/unstim_admin.css ou css/login.css sur le serveur,
+  vider tmp/assets/, puis Ctrl + F5.
+• Les couleurs sont centralisées en haut de chaque fichier CSS (variables --u-blue, etc.).
+
+
+D. RETOUR ARRIÈRE
+-----------------
+• Questionnaires : Paramètres généraux -> Thème par défaut = fruity_twentythree.
+• Administration : remettre le dossier « unstim_ancien » sous le nom « unstim »
+  (ou choisir « Sea Green » comme thème de l'administration), puis vider tmp/assets/.

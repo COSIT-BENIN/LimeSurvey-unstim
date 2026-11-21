@@ -1,0 +1,169 @@
+/* ==========================================================================
+   UNSTIM-SURVEY – Page de connexion · v3 (refonte globale)
+   Fond doux aux couleurs du logo · carte centrée en deux volets
+   Volet gauche : identité UNSTIM (image login_brand.jpg)
+   Volet droit  : formulaire épuré, CAS en action principale
+   ========================================================================== */
+:root {
+  --u-blue: #0B4F8A;
+  --u-blue-700: #083B68;
+  --u-sky: #1F78C8;
+  --u-yellow: #F5C518;
+  --u-green: #2E9B3E;
+  --u-line: #E4EAF1;
+  --u-ink: #16212E;
+  --u-muted: #6B7685;
+  --u-field: #F7F9FC;
+  --u-font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Page ---------- */
+html, body { margin: 0 !important; padding: 0 !important; height: 100% !important; }
+body > nav.navbar, .footer, #notif-container:empty { display: none !important; }
+#in_survey_common_action { padding: 0 !important; }
+.login {
+  position: fixed !important; inset: 0 !important; z-index: 0 !important; overflow-y: auto !important;
+  display: flex !important; align-items: center; justify-content: center; padding: 32px 20px !important;
+  font-family: var(--u-font) !important; color: var(--u-ink);
+  background:
+    radial-gradient(600px 420px at 8% 12%, rgba(31, 120, 200, .16), transparent 70%),
+    radial-gradient(520px 380px at 92% 88%, rgba(46, 155, 62, .13), transparent 70%),
+    radial-gradient(420px 300px at 85% 8%, rgba(245, 197, 24, .16), transparent 70%),
+    linear-gradient(180deg, #F7FAFD 0%, #EEF3F9 100%) !important;
+}
+
+/* ---------- Carte en deux volets ---------- */
+.login .main-body {
+  width: 100%; max-width: 1000px; min-height: 600px; margin: auto !important;
+  display: flex !important; flex-wrap: nowrap !important; overflow: hidden;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 2px 4px rgba(16, 40, 70, .04), 0 24px 60px rgba(16, 40, 70, .12);
+}
+.login .main-body > [class*="col"] { margin: 0 !important; }
+.login-panel .row { margin: 0 !important; }
+.login-panel [class*="col-"] { padding: 0 !important; }
+
+/* ---------- Volet identité (gauche) ---------- */
+.login .sidebar-l {
+  order: 0 !important; flex: 0 0 44% !important; max-width: 44% !important; min-height: 600px;
+  display: flex !important; flex-direction: column;
+  background: #0B4F8A url(../images/login_brand.jpg) center / cover no-repeat !important;
+  color: #fff; position: relative; border: 0 !important;
+}
+.login .sidebar-l .box-left { display: flex !important; flex-direction: column; justify-content: center; flex: 1; }
+.login .sidebar-l .box-left > * { display: none !important; }
+
+.login .main-body > .sidebar-l { padding: 44px 44px 36px !important; }
+/* Blason + nom */
+.login .sidebar-l::before {
+  content: "UNSTIM-SURVEY"; display: block; order: -1;
+  padding-left: 62px; min-height: 48px; line-height: 48px;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .06em;
+  background:
+    url(../images/UNESTIM.webp) 7px center / 34px 34px no-repeat,
+    radial-gradient(circle at 24px 50%, #fff 23px, rgba(255,255,255,0) 24px) no-repeat;
+}
+/* Accroche */
+.login .sidebar-l .box-left::before {
+  content: "Évaluation des enseignements par les apprenants";
+  display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em;
+  margin-bottom: 18px; max-width: 360px;
+}
+/* Points clés */
+.login .sidebar-l .box-left::after {
+  content: "✓   Questionnaires anonymes\A✓   Connexion unique avec l’ENT UNSTIM\A✓   Statistiques et rapports en ligne";
+  white-space: pre-line; display: block; font-size: .95rem; line-height: 2.1; color: rgba(255, 255, 255, .9);
+  padding-top: 16px; border-top: 3px solid var(--u-yellow); max-width: 320px;
+}
+/* Pied du volet */
+.login .sidebar-l::after {
+  content: "Université Nationale des Sciences, Technologies, Ingénierie et Mathématiques – Abomey";
+  display: block; font-size: .75rem; line-height: 1.5; color: rgba(255, 255, 255, .7); max-width: 320px;
+}
+
+/* ---------- Volet formulaire (droite) ---------- */
+.login .col-right {
+  order: 1 !important; flex: 1 1 auto !important; max-width: none !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  background: #fff;
+}
+.login .main-body > .col-right { padding: 52px 56px !important; }
+.login-panel {
+  width: 100% !important; max-width: 360px !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  display: flex !important; flex-direction: column !important; font-family: var(--u-font) !important;
+}
+.login-panel .logo-container { margin: 0 !important; text-align: left; }
+.login-panel .logo-alt-1 { display: none !important; }
+.login-panel .logo-container::before {
+  content: "Bienvenue"; display: block; font-size: 1.75rem; font-weight: 700; color: var(--u-ink); letter-spacing: -.02em;
+}
+.login-panel .logo-container::after {
+  content: "Connectez-vous pour accéder à la plateforme d’évaluation.";
+  display: block; color: var(--u-muted); font-size: .92rem; margin: 6px 0 28px;
+}
+
+/* CAS : action principale */
+.login-panel .login-content-form br { display: none !important; }
+.login-panel .login-content-form .col-12 { padding: 0 !important; }
+.login-panel a.btn-warning, .login-panel a[href*="oidc=true"] {
+  display: flex !important; align-items: center; justify-content: center;
+  width: 100% !important; height: 50px; margin: 0 !important;
+  background: var(--u-blue) !important; border: 0 !important; border-radius: 12px !important;
+  color: #fff !important; font-weight: 600 !important; font-size: .97rem !important; letter-spacing: .01em;
+  box-shadow: 0 8px 20px rgba(11, 79, 138, .22) !important; text-decoration: none !important;
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.login-panel a.btn-warning:hover, .login-panel a[href*="oidc=true"]:hover {
+  background: var(--u-blue-700) !important; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(11, 79, 138, .28) !important;
+}
+.login-panel .login-content-form .col-12 > div:first-of-type { margin: 0 0 18px !important; border: 0 !important; }
+.login-panel .login-content-form .col-12 > div:first-of-type::after {
+  content: "ou avec un compte local"; display: block; text-align: center; margin-top: 22px;
+  color: #9AA4B2; font-size: .78rem;
+  background: linear-gradient(var(--u-line), var(--u-line)) left center / 26% 1px no-repeat,
+              linear-gradient(var(--u-line), var(--u-line)) right center / 26% 1px no-repeat;
+}
+
+/* Champs */
+.login-panel .login-content-form span:not(.select2):not(.select2 *) { display: block; margin-bottom: 14px; }
+.login-panel label { display: block; font-size: .8rem !important; font-weight: 600 !important; color: var(--u-ink) !important; margin: 0 0 6px !important; }
+.login-panel .form-control {
+  height: 46px !important; border-radius: 12px !important; border: 1px solid var(--u-line) !important;
+  background: var(--u-field) !important; padding: 10px 14px !important; font-size: .95rem !important; box-shadow: none !important;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.login-panel .form-control:focus { border-color: var(--u-blue) !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(11, 79, 138, .10) !important; outline: none; }
+.login-panel #language-selector { display: none !important; }
+
+/* Liens et bouton local */
+.login-panel .forgot-password { text-align: right !important; margin: -4px 0 18px !important; width: 100%; padding: 0 !important; }
+.login-panel .forgot-password a { color: var(--u-blue) !important; font-size: .82rem !important; text-decoration: none !important; font-weight: 500; }
+.login-panel .login-submit { margin: 0 !important; }
+.login-panel .login-submit .col-12 { padding: 0 !important; }
+.login-panel .btn-primary {
+  width: 100% !important; height: 46px !important; border-radius: 12px !important; margin: 0 !important;
+  background: #fff !important; color: var(--u-blue) !important; border: 1.5px solid #C7D7E8 !important;
+  font-weight: 600 !important; font-size: .95rem !important; box-shadow: none !important;
+}
+.login-panel .btn-primary:hover { background: #F1F6FC !important; border-color: var(--u-blue) !important; }
+.login-panel .back-home { text-align: center !important; margin-top: 20px !important; }
+.login-panel .back-home a { color: var(--u-muted) !important; font-size: .82rem !important; text-decoration: none !important; }
+.login-panel .back-home a:hover, .login-panel .forgot-password a:hover { color: var(--u-blue) !important; text-decoration: underline !important; }
+.login-panel .copyright { text-align: center; color: #A9B2BE; font-size: .72rem; margin-top: 10px; }
+
+/* ---------- Tablette ---------- */
+@media (max-width: 991px) {
+  .login { align-items: flex-start; padding: 16px 12px !important; }
+  .login .main-body { flex-direction: column !important; min-height: 0; border-radius: 20px; }
+  .login .sidebar-l { flex: 0 0 auto !important; max-width: none !important; min-height: 0; }
+  .login .main-body > .sidebar-l { padding: 22px 24px 20px !important; }
+  .login .sidebar-l::before { padding-left: 52px; min-height: 40px; line-height: 40px; font-size: 1rem;
+    background: url(../images/UNESTIM.webp) 6px center / 28px 28px no-repeat, radial-gradient(circle at 20px 50%, #fff 19px, rgba(255,255,255,0) 20px) no-repeat; }
+  .login .sidebar-l .box-left::before { font-size: 1.2rem; margin: 12px 0 0; max-width: none; }
+  .login .sidebar-l .box-left::after, .login .sidebar-l::after { display: none; }
+  .login .main-body > .col-right { padding: 28px 22px 26px !important; }
+  .login-panel { max-width: none !important; }
+  .login-panel .logo-container::before { font-size: 1.45rem; }
+  .login-panel .logo-container::after { margin-bottom: 22px; }
+}
